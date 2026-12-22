@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPI Ledger</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#166534">
+<style>
+html,body{margin:0;height:100%;background:#F1F5F9;font-family:Arial,sans-serif;color:#123C42}
+body{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;box-sizing:border-box}
+img{width:96px;height:96px;border-radius:20px}
+h1{font-size:26px;margin:14px 0 4px}
+p{font-size:15px;margin:0 0 22px;color:#475569}
+.btn{display:block;width:240px;margin:0 auto 12px;background:#166534;color:#fff;font:bold 18px Arial;text-decoration:none;padding:14px 0;border:0;border-radius:6px}
+.btn.alt{background:#fff;color:#166534;border:2px solid #166534}
+#inst{display:none}
+small{color:#64748B;font-size:12px;max-width:280px;line-height:1.4}
+</style>
+</head>
+<body>
+<img src="icon-192.png" alt="">
+<h1>UPI Ledger</h1>
+<p>Weekly UPI ledger</p>
+<a class="btn" href="https://script.google.com/macros/s/AKfycbyjcuDdStoN7UEvK7SpC8qv_gT8wXyay8yT5W8fg9qWUavk-KYAEmZImUBKrwmrURnkWg/exec" target="_self">Open UPI Ledger</a>
+<button class="btn alt" id="inst">Install app</button>
+<small id="tip">To install: Chrome menu ⋮ → Add to Home screen → Install.</small>
+<script>
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+var deferred = null, btn = document.getElementById("inst");
+window.addEventListener("beforeinstallprompt", function (e) {
+  e.preventDefault(); deferred = e; btn.style.display = "block";
+  document.getElementById("tip").textContent = "Tap Install app to add it to your home screen.";
+});
+btn.addEventListener("click", function () {
+  if (!deferred) return;
+  deferred.prompt();
+  deferred.userChoice.then(function () { deferred = null; btn.style.display = "none"; });
+});
+window.addEventListener("appinstalled", function () {
+  btn.style.display = "none";
+  document.getElementById("tip").textContent = "Installed. Open UPI Ledger from your home screen.";
+});
+if (window.matchMedia("(display-mode: standalone)").matches) {
+  document.getElementById("tip").textContent = "";
+}
+</script>
+</body>
+</html>
